@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  postgresbd:
+    image: postgres:18.1
+    container_name: pg_order-bd
+    environment:
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_USER: web-app
+      POSTGRES_DB: order
+    ports:
+      - "5433:5432"
+    volumes:
+      - order_service_bd:/var/lib/postgresql
+    networks:
+      - order-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U web-app -d order" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  order_service_bd:
+    external: false
+
+networks:
+  order-network:
+    driver: bridge
