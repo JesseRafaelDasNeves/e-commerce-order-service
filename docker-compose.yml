@@ -1,9 +1,10 @@
+name: ecommerce
 version: "3.9"
 
 services:
-  postgresbd:
+  postgres-order-service:
     image: postgres:18.1
-    container_name: pg_order-bd
+    container_name: pg_ecommerce_order_service
     environment:
       POSTGRES_PASSWORD: 123456
       POSTGRES_USER: web-app
@@ -11,9 +12,7 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - order_service_bd:/var/lib/postgresql
-    networks:
-      - order-network
+      - postgrebd_order_service:/var/lib/postgresql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U web-app -d order" ]
       interval: 10s
@@ -21,9 +20,5 @@ services:
       retries: 5
 
 volumes:
-  order_service_bd:
+  postgrebd_order_service:
     external: false
-
-networks:
-  order-network:
-    driver: bridge
